@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "Entrada" if tipo == "entrada" else "Saída" }} de estoque</h2>
+<p>Produto: <strong>{{ produto.nome }}</strong> &mdash; Quantidade atual: {{ produto.quantidade }}</p>
+
+<form method="post">
+    <label>Quantidade de {{ "entrada" if tipo == "entrada" else "saída" }}</label>
+    <input type="number" name="quantidade" min="1" required autofocus>
+    <button type="submit">Confirmar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Atualizar quantidade</h2>
+<p>Produto: <strong>{{ produto.nome }}</strong> &mdash; Quantidade atual: {{ produto.quantidade }}</p>
+
+<form method="post">
+    <label>Nova quantidade</label>
+    <input type="number" name="quantidade" min="0" value="{{ produto.quantidade }}" required autofocus>
+    <button type="submit">Atualizar</button>
+</form>
+{% endblock %}

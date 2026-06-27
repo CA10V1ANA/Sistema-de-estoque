@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f5f7;
+    color: #222;
+    margin: 0;
+}
+
+header {
+    background: #1f2d3d;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.3rem;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 1.5rem;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #e3e6eb;
+}
+
+th {
+    background: #eef1f5;
+}
+
+tr.estoque-baixo {
+    background: #fdecea;
+}
+
+.acoes a {
+    margin-right: 0.8rem;
+    color: #1f6feb;
+    text-decoration: none;
+}
+
+.acoes a:hover {
+    text-decoration: underline;
+}
+
+.alerta-box {
+    background: #fdecea;
+    border: 1px solid #f5b5b1;
+    color: #8a1f1f;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+form {
+    background: #fff;
+    padding: 1.5rem;
+    max-width: 420px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form button {
+    margin-top: 1.5rem;
+    background: #1f6feb;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1758c0;
+}
+
+ul.flash {
+    list-style: none;
+    padding: 0;
+}
+
+ul.flash li {
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.flash-success {
+    background: #e6f4ea;
+    color: #1e6b35;
+    border: 1px solid #b7e0c4;
+}
+
+.flash-error {
+    background: #fdecea;
+    color: #8a1f1f;
+    border: 1px solid #f5b5b1;
+}

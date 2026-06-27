@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if alertas %}
+<div class="alerta-box">
+    <strong>Alerta de estoque baixo:</strong>
+    {{ alertas|length }} produto(s) com quantidade no limite mínimo ou abaixo dele.
+</div>
+{% endif %}
+
+<h2>Produtos cadastrados</h2>
+
+{% if produtos %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Quantidade</th>
+            <th>Qtd. mínima</th>
+            <th>Preço</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for produto in produtos %}
+        <tr class="{{ 'estoque-baixo' if produto.id in ids_em_alerta else '' }}">
+            <td>{{ produto.id }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.quantidade }}</td>
+            <td>{{ produto.quantidade_minima }}</td>
+            <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
+            <td class="acoes">
+                <a href="{{ url_for('entrada', produto_id=produto.id) }}">Entrada</a>
+                <a href="{{ url_for('saida', produto_id=produto.id) }}">Saída</a>
+                <a href="{{ url_for('atualizar', produto_id=produto.id) }}">Atualizar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Nenhum produto cadastrado ainda.</p>
+{% endif %}
+
+{% endblock %}

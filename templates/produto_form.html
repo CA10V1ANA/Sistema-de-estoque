@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cadastrar produto</h2>
+<form method="post">
+    <label>Nome do produto</label>
+    <input type="text" name="nome" value="{{ form.get('nome', '') }}" required>
+
+    <label>Quantidade inicial</label>
+    <input type="number" name="quantidade" min="0" value="{{ form.get('quantidade', 0) }}" required>
+
+    <label>Quantidade mínima (para alerta de estoque baixo)</label>
+    <input type="number" name="quantidade_minima" min="0" value="{{ form.get('quantidade_minima', 0) }}" required>
+
+    <label>Preço unitário</label>
+    <input type="text" name="preco" value="{{ form.get('preco', '0.00') }}" required>
+
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}
